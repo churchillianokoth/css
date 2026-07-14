@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nyarach FC | Contact</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <a href="index.html" class="brand">
+    <span class="crest">NF</span>
+    NYARACH <span>FC</span>
+  </a>
+  <input type="checkbox" id="nav-toggle" class="nav-toggle">
+  <label for="nav-toggle" class="burger"><span></span><span></span><span></span></label>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="players.html">Players</a></li>
+    <li><a href="gallery.html">Gallery</a></li>
+    <li><a href="register.html">Register</a></li>
+    <li><a href="contact.html" class="active">Contact</a></li>
+  </ul>
+</nav>
+<div class="sash"></div>
+
+<header class="page-hero" style="background-image:url('https://loremflickr.com/1600/500/football,pitch?lock=6');">
+  <p class="eyebrow">We'd Love To Hear From You</p>
+  <h1>Contact Nyarach FC</h1>
+</header>
+
+<section>
+  <div class="container contact-grid">
+    <div>
+      <p class="eyebrow">Reach Us</p>
+      <h2>Say Hello</h2>
+      <p>Whether you've got a sponsorship idea, a media request, or just want directions to the ground on match day — get in touch.</p>
+
+      <div class="info-list">
+        <div class="info-item">
+          <i class="fa-solid fa-location-dot"></i>
+          <div><strong>Home Ground</strong><span>Nyarach Grounds, Off Ring Road, Nairobi</span></div>
+        </div>
+        <div class="info-item">
+          <i class="fa-solid fa-phone"></i>
+          <div><strong>Phone</strong><span>+254 700 000 000</span></div>
+        </div>
+        <div class="info-item">
+          <i class="fa-solid fa-envelope"></i>
+          <div><strong>Email</strong><span>info@nyarachfc.com</span></div>
+        </div>
+        <div class="info-item">
+          <i class="fa-solid fa-clock"></i>
+          <div><strong>Office Hours</strong><span>Mon–Fri, 9am–5pm &middot; Match days by arrangement</span></div>
+        </div>
+      </div>
+
+      <div class="map-frame">
+        <iframe src="https://www.openstreetmap.org/export/embed.html?bbox=36.78%2C-1.32%2C36.86%2C-1.26&layer=mapnik" title="Map to Nyarach Grounds"></iframe>
+      </div>
+    </div>
+
+    <div>
+      <form class="ticket">
+        <h2>Send A Message</h2>
+        <p class="sub">We reply to every message within two working days.</p>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="c-name">Full Name</label>
+            <input type="text" id="c-name" placeholder="Your name" required>
+          </div>
+          <div class="form-group">
+            <label for="c-email">Email Address</label>
+            <input type="email" id="c-email" placeholder="you@example.com" required>
+          </div>
+        </div>
+
+        <div class="form-group full" style="margin-bottom:1.3rem;">
+          <label for="c-subject">Subject</label>
+          <select id="c-subject">
+            <option>General Enquiry</option>
+            <option>Sponsorship</option>
+            <option>Media &amp; Press</option>
+            <option>Youth Programme</option>
+          </select>
+        </div>
+
+        <div class="form-group full" style="margin-bottom:1.3rem;">
+          <label for="c-message">Message</label>
+          <textarea id="c-message" placeholder="How can we help?"></textarea>
+        </div>
+
+        <hr class="ticket-divider">
+
+        <div class="form-footer">
+          <p class="form-note">We never share your details with third parties.</p>
+          <button type="submit" class="btn">Send Message</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-col">
+      <a href="index.html" class="brand" style="margin-bottom:1rem;display:inline-flex;">
+        <span class="crest">NF</span> NYARACH <span style="color:var(--red);">FC</span>
+      </a>
+      <p>A community football club built on grit, loyalty and the badge on our chest.</p>
+      <div class="socials">
+        <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+        <a href="#"><i class="fa-brands fa-youtube"></i></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Explore</h4>
+      <ul>
+        <li><a href="about.html">About The Club</a></li>
+        <li><a href="players.html">Players</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="register.html">Registration</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="contact.html">Get In Touch</a></li>
+        <li><a href="#">Nyarach Grounds, Nairobi</a></li>
+        <li><a href="#">info@nyarachfc.com</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; 2026 Nyarach FC. All rights reserved.</span>
+    <span>Built for the community, by the community.</span>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
