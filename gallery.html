@@ -35,12 +35,19 @@
 </header>
 
 <section>
-  <div class="container">
-    <p style="max-width:560px;">Hover — or tap on mobile — over any card to flip it and read the story behind the shot.</p>
+  <p style="max-width:560px;">Hover — or tap on mobile — over any card to flip it and read the story behind the shot. Use the filters to jump to a category.</p>
+
+    <div class="filter-bar" id="gallery-filters">
+      <button type="button" class="filter-btn active" data-filter="all">All</button>
+      <button type="button" class="filter-btn" data-filter="training">Training</button>
+      <button type="button" class="filter-btn" data-filter="matchday">Matchday</button>
+      <button type="button" class="filter-btn" data-filter="fans">Fans</button>
+      <button type="button" class="filter-btn" data-filter="trophies">Trophies</button>
+    </div>
 
     <div class="gallery-grid" style="margin-top:2rem;">
 
-      <div class="flip-card">
+      <div class="flip-card" data-category="training">
         <div class="flip-inner">
           <div class="flip-front">
             <img src="https://loremflickr.com/500/500/football,training?lock=10" alt="Squad training session">
@@ -53,7 +60,7 @@
         </div>
       </div>
 
-      <div class="flip-card">
+      <div class="flip-card" data-category="matchday">
         <div class="flip-inner">
           <div class="flip-front">
             <img src="https://loremflickr.com/500/500/soccer,kickoff?lock=11" alt="Kickoff on match day">
@@ -66,7 +73,7 @@
         </div>
       </div>
 
-      <div class="flip-card">
+      <div class="flip-card" data-category="fans">
         <div class="flip-inner">
           <div class="flip-front">
             <img src="https://loremflickr.com/500/500/football,fans?lock=12" alt="Fans in the stands">
@@ -79,7 +86,7 @@
         </div>
       </div>
 
-      <div class="flip-card">
+      <div class="flip-card" data-category="matchday">
         <div class="flip-inner">
           <div class="flip-front">
             <img src="https://loremflickr.com/500/500/soccer,goal?lock=13" alt="Celebrating a goal">
@@ -92,7 +99,7 @@
         </div>
       </div>
 
-      <div class="flip-card">
+      <div class="flip-card" data-category="trophies">
         <div class="flip-inner">
           <div class="flip-front">
             <img src="https://loremflickr.com/500/500/football,trophy?lock=14" alt="Trophy presentation">
@@ -105,7 +112,7 @@
         </div>
       </div>
 
-      <div class="flip-card">
+      <div class="flip-card" data-category="matchday">
         <div class="flip-inner">
           <div class="flip-front">
             <img src="https://loremflickr.com/500/500/soccer,boots?lock=15" alt="Boots and ball ready for training">

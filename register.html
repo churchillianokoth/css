@@ -36,18 +36,21 @@
 
 <section>
   <div class="container form-wrap">
-    <form class="ticket" id="registration-form">
+    <form class="ticket" id="registration-form" novalidate>
       <h2>Registration Form</h2>
       <p class="sub">Fill in your details below — as a player trying out for a squad, or as a registered fan and member.</p>
+      <div class="form-alert error" id="form-alert"></div>
 
       <div class="form-row">
         <div class="form-group">
           <label for="fullname">Full Name</label>
           <input type="text" id="fullname" name="fullname" placeholder="e.g. Brian Otieno" required>
+          <span class="field-error" id="fullname-error"></span>
         </div>
         <div class="form-group">
           <label for="dob">Date Of Birth</label>
           <input type="date" id="dob" name="dob" required>
+          <span class="field-error" id="dob-error"></span>
         </div>
       </div>
 
@@ -55,10 +58,12 @@
         <div class="form-group">
           <label for="email">Email Address</label>
           <input type="email" id="email" name="email" placeholder="you@example.com" required>
+          <span class="field-error" id="email-error"></span>
         </div>
         <div class="form-group">
           <label for="phone">Phone Number</label>
           <input type="tel" id="phone" name="phone" placeholder="07xx xxx xxx" required>
+          <span class="field-error" id="phone-error"></span>
         </div>
       </div>
 
@@ -102,6 +107,7 @@
         <div class="check-group">
           <label class="check-item"><input type="checkbox" required> I agree to the club's code of conduct</label>
           <label class="check-item"><input type="checkbox"> Send me match day updates by email</label>
+          <span class="field-error" id="agree-error"></span>
         </div>
       </div>
 
