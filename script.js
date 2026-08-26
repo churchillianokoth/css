@@ -32,6 +32,8 @@ document.addEventListener('DOMContentLoaded', () => {
   initContactFormValidation();
 });
 
+const API_ENDPOINT = 'http://localhost/Nyarach%20FC/dbConnection.php';
+
 /*Mobile navigation
    Closes the slide-down menu once a link is tapped.
  */
@@ -104,9 +106,7 @@ function initPlayerCardInteractions() {
     const likeBtn = event.target.closest('.like-btn');
     if (likeBtn) {
       const liked = likeBtn.classList.toggle('liked');
-      const icon = likeBtn.querySelector('i');
-      likeBtn.lastChild.textContent = liked ? ' Liked' : ' Like';
-      if (icon) icon.className = liked ? 'fa-solid fa-heart' : 'fa-regular fa-heart';
+      likeBtn.textContent = liked ? 'Liked' : 'Like';
       return;
     }
 
@@ -224,14 +224,38 @@ function initRegistrationFormValidation() {
       return;
     }
 
-    // All good — fake a successful submission (no backend on this static site)
-    alertBox.classList.remove('error');
-    alertBox.classList.add('success', 'show');
-    alertBox.textContent = 'Thanks! Your registration has been received.';
-    status.textContent = "We'll confirm your registration within 3 working days.";
-    form.reset();
-    fields.forEach(field => field.input && field.input.classList.remove('invalid'));
+    submitRegistrationForm();
   });
+
+  async function submitRegistrationForm() {
+    const formData = new FormData(form);
+    formData.set('action', 'register');
+
+    try {
+      const response = await fetch(API_ENDPOINT, {
+        method: 'POST',
+        body: formData
+      });
+      const payload = await response.json();
+
+      if (!response.ok || !payload.ok) {
+        throw new Error(payload.message || 'Registration failed.');
+      }
+
+      alertBox.classList.remove('error');
+      alertBox.classList.add('success', 'show');
+      alertBox.textContent = payload.message || 'Registration saved successfully.';
+      status.textContent = "We'll confirm your registration within 3 working days.";
+      form.reset();
+      fields.forEach(field => field.input && field.input.classList.remove('invalid'));
+      if (agreeError) agreeError.textContent = '';
+    } catch (error) {
+      alertBox.classList.remove('success');
+      alertBox.classList.add('error', 'show');
+      alertBox.textContent = error.message || 'Unable to submit registration right now.';
+      status.textContent = 'Submission failed. Please try again.';
+    }
+  }
 
   function validateField(field) {
     if (!field.input) return true;
@@ -248,12 +272,18 @@ function initRegistrationFormValidation() {
    form on the Contact page for consistency.
  */
 function initContactFormValidation() {
-  const nameInput = document.getElementById('c-name');
-  const emailInput = document.getElementById('c-email');
-  const form = nameInput ? nameInput.closest('form') : null;
+  const form = document.getElementById('contact-form');
   if (!form) return;
 
-  form.addEventListener('submit', (event) => {
+  const nameInput = document.getElementById('c-name');
+  const emailInput = document.getElementById('c-email');
+  const messageInput = document.getElementById('c-message');
+  const subjectInput = document.getElementById('c-subject');
+  const alertBox = document.getElementById('contact-alert');
+  const status = document.getElementById('contact-status');
+  if (!nameInput || !emailInput || !messageInput || !subjectInput) return;
+
+  form.addEventListener('submit', async (event) => {
     event.preventDefault();
     let isValid = true;
 
@@ -271,12 +301,57 @@ function initContactFormValidation() {
       emailInput.classList.remove('invalid');
     }
 
+    if (messageInput.value.trim() === '') {
+      isValid = false;
+      messageInput.classList.add('invalid');
+    } else {
+      messageInput.classList.remove('invalid');
+    }
+
     if (!isValid) {
-      alert('Please enter your name and a valid email address before sending.');
+      if (alertBox) {
+        alertBox.classList.remove('success');
+        alertBox.classList.add('error', 'show');
+        alertBox.textContent = 'Please enter your name, valid email, and message before sending.';
+      }
       return;
     }
 
-    alert('Thanks — your message has been sent!');
-    form.reset();
+    const formData = new FormData(form);
+    formData.set('action', 'contact');
+
+    try {
+      const response = await fetch(API_ENDPOINT, {
+        method: 'POST',
+        body: formData
+      });
+      const payload = await response.json();
+
+      if (!response.ok || !payload.ok) {
+        throw new Error(payload.message || 'Message submission failed.');
+      }
+
+      if (alertBox) {
+        alertBox.classList.remove('error');
+        alertBox.classList.add('success', 'show');
+        alertBox.textContent = payload.message || 'Contact message saved successfully.';
+      }
+      if (status) {
+        status.textContent = 'Thanks for reaching out. We will reply within two working days.';
+      }
+      form.reset();
+      nameInput.classList.remove('invalid');
+      emailInput.classList.remove('invalid');
+      messageInput.classList.remove('invalid');
+    } catch (error) {
+      if (alertBox) {
+        alertBox.classList.remove('success');
+        alertBox.classList.add('error', 'show');
+        alertBox.textContent = error.message || 'Unable to send your message right now.';
+      }
+      if (status) {
+        status.textContent = 'Message not sent. Please try again.';
+      }
+    }
   });
 }

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">Nyarach FC Placeholder Image</title>
+  <desc id="desc">Local fallback image for pages when remote media is unavailable.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#111216"/>
+      <stop offset="100%" stop-color="#2a0f16"/>
+    </linearGradient>
+    <pattern id="grid" width="64" height="64" patternUnits="userSpaceOnUse">
+      <path d="M64 0H0V64" fill="none" stroke="#ffffff" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <rect width="1600" height="900" fill="url(#grid)"/>
+
+  <g transform="translate(800 450)">
+    <circle r="165" fill="none" stroke="#c8102e" stroke-width="10"/>
+    <circle r="88" fill="none" stroke="#f4f1ea" stroke-opacity="0.7" stroke-width="6"/>
+    <path d="M-165 0H165M0-165V165" stroke="#f4f1ea" stroke-opacity="0.35" stroke-width="4"/>
+  </g>
+
+  <text x="800" y="770" text-anchor="middle" fill="#f4f1ea" font-size="68" font-family="Arial, sans-serif" letter-spacing="8">NYARACH FC</text>
+  <text x="800" y="825" text-anchor="middle" fill="#c9c5ba" font-size="28" font-family="Arial, sans-serif" letter-spacing="3">LOCAL IMAGE FALLBACK</text>
+</svg>

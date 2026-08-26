@@ -6,7 +6,6 @@
 <title>Nyarach FC | Register</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -29,14 +28,14 @@
 </nav>
 <div class="sash"></div>
 
-<header class="page-hero" style="background-image:url('https://loremflickr.com/1600/500/soccer,ball?lock=5');">
+<header class="page-hero" style="background-image:url('assets/club-placeholder.svg');">
   <p class="eyebrow">Join The Pack</p>
   <h1>Player &amp; Fan Registration</h1>
 </header>
 
 <section>
   <div class="container form-wrap">
-    <form class="ticket" id="registration-form" novalidate>
+    <form class="ticket" id="registration-form" method="post" action="http://localhost/Nyarach%20FC/dbConnection.php" novalidate>
       <h2>Registration Form</h2>
       <p class="sub">Fill in your details below — as a player trying out for a squad, or as a registered fan and member.</p>
       <div class="form-alert error" id="form-alert"></div>
@@ -105,8 +104,8 @@
 
       <div class="form-group full" style="margin-bottom:.4rem;">
         <div class="check-group">
-          <label class="check-item"><input type="checkbox" required> I agree to the club's code of conduct</label>
-          <label class="check-item"><input type="checkbox"> Send me match day updates by email</label>
+          <label class="check-item"><input type="checkbox" id="agree" name="agree" value="1" required> I agree to the club's code of conduct</label>
+          <label class="check-item"><input type="checkbox" id="receive_updates" name="receive_updates" value="1"> Send me match day updates by email</label>
           <span class="field-error" id="agree-error"></span>
         </div>
       </div>
@@ -129,10 +128,10 @@
       </a>
       <p>A community football club built on grit, loyalty and the badge on our chest.</p>
       <div class="socials">
-        <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
-        <a href="#"><i class="fa-brands fa-instagram"></i></a>
-        <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
-        <a href="#"><i class="fa-brands fa-youtube"></i></a>
+        <a href="#">FB</a>
+        <a href="#">IG</a>
+        <a href="#">X</a>
+        <a href="#">YT</a>
       </div>
     </div>
     <div class="footer-col">

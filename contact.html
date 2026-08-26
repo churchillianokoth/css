@@ -6,7 +6,6 @@
 <title>Nyarach FC | Contact</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -29,7 +28,7 @@
 </nav>
 <div class="sash"></div>
 
-<header class="page-hero" style="background-image:url('https://loremflickr.com/1600/500/football,pitch?lock=6');">
+<header class="page-hero" style="background-image:url('assets/club-placeholder.svg');">
   <p class="eyebrow">We'd Love To Hear From You</p>
   <h1>Contact Nyarach FC</h1>
 </header>
@@ -43,19 +42,19 @@
 
       <div class="info-list">
         <div class="info-item">
-          <i class="fa-solid fa-location-dot"></i>
+          <span class="info-icon">LOC</span>
           <div><strong>Home Ground</strong><span>Nyarach Grounds, Off Ring Road, Nairobi</span></div>
         </div>
         <div class="info-item">
-          <i class="fa-solid fa-phone"></i>
+          <span class="info-icon">TEL</span>
           <div><strong>Phone</strong><span>+254 700 000 000</span></div>
         </div>
         <div class="info-item">
-          <i class="fa-solid fa-envelope"></i>
+          <span class="info-icon">MAIL</span>
           <div><strong>Email</strong><span>info@nyarachfc.com</span></div>
         </div>
         <div class="info-item">
-          <i class="fa-solid fa-clock"></i>
+          <span class="info-icon">HRS</span>
           <div><strong>Office Hours</strong><span>Mon–Fri, 9am–5pm &middot; Match days by arrangement</span></div>
         </div>
       </div>
@@ -66,24 +65,25 @@
     </div>
 
     <div>
-      <form class="ticket">
+      <form class="ticket" id="contact-form" method="post" action="http://localhost/Nyarach%20FC/dbConnection.php" novalidate>
         <h2>Send A Message</h2>
         <p class="sub">We reply to every message within two working days.</p>
+        <div class="form-alert error" id="contact-alert"></div>
 
         <div class="form-row">
           <div class="form-group">
             <label for="c-name">Full Name</label>
-            <input type="text" id="c-name" placeholder="Your name" required>
+            <input type="text" id="c-name" name="name" placeholder="Your name" required>
           </div>
           <div class="form-group">
             <label for="c-email">Email Address</label>
-            <input type="email" id="c-email" placeholder="you@example.com" required>
+            <input type="email" id="c-email" name="email" placeholder="you@example.com" required>
           </div>
         </div>
 
         <div class="form-group full" style="margin-bottom:1.3rem;">
           <label for="c-subject">Subject</label>
-          <select id="c-subject">
+          <select id="c-subject" name="subject">
             <option>General Enquiry</option>
             <option>Sponsorship</option>
             <option>Media &amp; Press</option>
@@ -93,13 +93,13 @@
 
         <div class="form-group full" style="margin-bottom:1.3rem;">
           <label for="c-message">Message</label>
-          <textarea id="c-message" placeholder="How can we help?"></textarea>
+          <textarea id="c-message" name="message" placeholder="How can we help?" required></textarea>
         </div>
 
         <hr class="ticket-divider">
 
         <div class="form-footer">
-          <p class="form-note">We never share your details with third parties.</p>
+          <p class="form-note" id="contact-status">We never share your details with third parties.</p>
           <button type="submit" class="btn">Send Message</button>
         </div>
       </form>
@@ -115,10 +115,10 @@
       </a>
       <p>A community football club built on grit, loyalty and the badge on our chest.</p>
       <div class="socials">
-        <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
-        <a href="#"><i class="fa-brands fa-instagram"></i></a>
-        <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
-        <a href="#"><i class="fa-brands fa-youtube"></i></a>
+        <a href="#">FB</a>
+        <a href="#">IG</a>
+        <a href="#">X</a>
+        <a href="#">YT</a>
       </div>
     </div>
     <div class="footer-col">

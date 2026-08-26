@@ -433,7 +433,18 @@ textarea{ resize:vertical; min-height:110px; }
 }
 .info-list{ margin-top:1.5rem; display:flex; flex-direction:column; gap:1.1rem; }
 .info-item{ display:flex; gap:.9rem; align-items:flex-start; }
-.info-item i{ color:var(--red); font-size:1.1rem; margin-top:.2rem; width:20px; }
+.info-icon{
+  color:var(--red);
+  border:1px solid rgba(200,16,46,.5);
+  border-radius:999px;
+  font-size:.62rem;
+  letter-spacing:.08em;
+  line-height:1;
+  padding:.38rem .45rem;
+  min-width:38px;
+  text-align:center;
+  margin-top:.1rem;
+}
 .info-item strong{ display:block; font-size:.85rem; letter-spacing:.05em; text-transform:uppercase; color:var(--bone); }
 .info-item span{ color:var(--grey); font-size:.9rem; }
 .map-frame{
@@ -489,7 +500,15 @@ textarea{ resize:vertical; min-height:110px; }
   gap:.7rem;
   color:var(--bone-dim);
 }
-.achievements-list i{ color:var(--red); }
+.list-icon{
+  color:var(--red);
+  border:1px solid rgba(200,16,46,.45);
+  border-radius:999px;
+  font-size:.62rem;
+  letter-spacing:.08em;
+  line-height:1;
+  padding:.35rem .42rem;
+}
 
 .filter-bar{
   display:flex;
@@ -530,7 +549,6 @@ textarea{ resize:vertical; min-height:110px; }
   cursor:pointer;
   transition:var(--transition);
 }
-.like-btn i{ margin-right:.4em; }
 .like-btn.liked{ color:var(--red); border-color:var(--red); }
 .expand-btn{
   background:none;
